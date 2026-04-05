@@ -1,0 +1,1136 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dissertação — Pensamento Computacional | Carlos Artur Guimarães</title>
+<meta name="description" content="Dissertação de mestrado sobre formação docente em Pensamento Computacional — UFRN/IMD, 2022.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,800;1,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #ffffff;
+  --surface: rgba(255, 255, 255, 0.95);
+  --surface-strong: #ffffff;
+  --text: #111111;
+  --muted: #555555;
+  --line: rgba(0, 0, 0, 0.09);
+  --accent: #1a1a1a;
+  --accent-dark: #000000;
+  --teal: #333333;
+  --olive: #666666;
+  --shadow: 0 20px 60px rgba(0, 0, 0, 0.06);
+  --shadow-hover: 0 28px 72px rgba(0, 0, 0, 0.10);
+  --radius-lg: 28px;
+  --radius-md: 18px;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: "Inter", "Avenir Next", "Segoe UI", sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.7;
+}
+
+a { color: inherit; }
+
+.page-shell {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 24px 24px;
+}
+
+/* ── NAV ── */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 200;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding: 14px 0;
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--line);
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  text-decoration: none;
+}
+.brand-mark {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, var(--accent), var(--teal));
+  color: white;
+  font-weight: 800;
+  font-size: 0.95rem;
+  flex-shrink: 0;
+}
+.brand strong, .brand span { display: block; }
+.brand span { color: var(--muted); font-size: 0.82rem; }
+.nav-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  align-items: center;
+  list-style: none;
+}
+.nav-links a {
+  text-decoration: none;
+  color: var(--muted);
+  font-size: 0.88rem;
+  font-weight: 600;
+  padding: 6px 12px;
+  border-radius: 999px;
+  transition: background 0.18s, color 0.18s;
+}
+.nav-links a:hover {
+  background: rgba(0, 0, 0, 0.06);
+  color: var(--text);
+}
+.nav-links a.back-link {
+  background: rgba(0, 0, 0, 0.05);
+  color: var(--text);
+  font-weight: 700;
+}
+
+/* ── HERO ── */
+.hero-card {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr;
+  gap: 32px;
+  align-items: center;
+  background: var(--surface);
+  backdrop-filter: blur(10px);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow);
+  border-radius: 40px;
+  padding: 48px 56px;
+  margin-bottom: 24px;
+}
+.eyebrow {
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  font-size: 0.74rem;
+  font-weight: 800;
+  color: var(--accent-dark);
+}
+.hero-card h1 {
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: clamp(1.8rem, 3vw, 2.6rem);
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+  margin: 10px 0 6px;
+}
+.hero-sub {
+  font-family: "Playfair Display", Georgia, serif;
+  font-style: italic;
+  color: var(--muted);
+  font-size: 1rem;
+  margin-bottom: 18px;
+}
+.hero-meta-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px 20px;
+  font-size: 0.84rem;
+  color: var(--muted);
+}
+.hero-meta-grid strong {
+  color: var(--text);
+  font-weight: 600;
+}
+.hero-art { display: flex; align-items: center; justify-content: center; }
+.hero-art svg { width: 100%; max-width: 380px; height: auto; }
+
+/* ── SECTION (cards) ── */
+.section {
+  background: var(--surface);
+  backdrop-filter: blur(10px);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow);
+  border-radius: 34px;
+  padding: 36px;
+  margin-bottom: 24px;
+}
+.section-label {
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  font-size: 0.74rem;
+  font-weight: 800;
+  color: var(--teal);
+}
+.section h2 {
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: clamp(1.5rem, 2.4vw, 2.2rem);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  margin: 8px 0 20px;
+}
+
+/* ── ABOUT (2 cols prose) ── */
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+}
+.about-grid p {
+  font-size: 0.92rem;
+  color: var(--muted);
+  line-height: 1.75;
+  margin-bottom: 10px;
+}
+
+/* ── ARTICLE CARD ── */
+.art-card {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 20px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.95), rgba(245, 245, 245, 0.95));
+  border: 1.5px solid var(--line);
+  border-radius: var(--radius-lg);
+  padding: 24px;
+  margin-top: 12px;
+  box-shadow: var(--shadow);
+}
+.art-badge {
+  writing-mode: vertical-rl;
+  text-orientation: mixed;
+  font-size: 0.65rem;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  font-weight: 800;
+  color: var(--accent-dark);
+  white-space: nowrap;
+  align-self: start;
+}
+.art-body h3 {
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: 1.05rem;
+  margin-bottom: 6px;
+}
+.art-body p {
+  font-size: 0.86rem;
+  color: var(--muted);
+  margin-bottom: 4px;
+  line-height: 1.7;
+}
+.art-body a { color: var(--teal); font-weight: 600; }
+
+/* ── TAXONOMIA ── */
+.taxonomia-steps {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  margin-top: 16px;
+}
+.tax-step {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.95), rgba(245, 245, 245, 0.95));
+  border: 1.5px solid var(--line);
+  border-radius: var(--radius-md);
+  padding: 20px;
+  box-shadow: var(--shadow);
+  transition: transform 0.2s;
+}
+.tax-step:hover { transform: translateY(-2px); }
+.tax-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, var(--accent), var(--accent-dark));
+  color: #ffffff;
+  font-weight: 800;
+  font-size: 0.85rem;
+  margin-bottom: 10px;
+}
+.tax-step h4 {
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: 0.95rem;
+  margin-bottom: 6px;
+}
+.tax-step p {
+  font-size: 0.82rem;
+  color: var(--muted);
+  line-height: 1.65;
+}
+
+/* ── CHAPTERS ── */
+.ch-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 18px;
+}
+.ch-card {
+  display: grid;
+  grid-template-columns: 1fr 200px;
+  gap: 16px;
+  align-items: center;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.95), rgba(245, 245, 245, 0.95));
+  border: 1.5px solid var(--line);
+  border-radius: var(--radius-lg);
+  padding: 24px;
+  box-shadow: var(--shadow);
+  transition: transform 0.2s;
+}
+.ch-card:hover { transform: translateY(-2px); }
+.ch-card.wide {
+  grid-column: 1 / -1;
+  grid-template-columns: 1fr 260px;
+}
+.ch-num {
+  font-size: 0.68rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--accent-dark);
+  margin-bottom: 3px;
+}
+.ch-content h3 {
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: 1rem;
+  margin-bottom: 6px;
+}
+.ch-content p {
+  font-size: 0.82rem;
+  color: var(--muted);
+  line-height: 1.65;
+}
+.tags { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 8px; }
+.tag {
+  font-size: 0.66rem;
+  padding: 3px 8px;
+  border: 1.5px solid var(--line);
+  border-radius: 999px;
+  color: var(--muted);
+  font-weight: 600;
+}
+.ch-illust { display: flex; align-items: center; justify-content: center; }
+.ch-illust svg { width: 100%; max-width: 200px; height: auto; color: var(--text); }
+.ch-card.wide .ch-illust svg { max-width: 240px; }
+
+/* ── CITATION ── */
+.cite-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  margin-top: 12px;
+}
+.cite-block label {
+  display: block;
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-weight: 800;
+  color: var(--teal);
+  margin-bottom: 8px;
+}
+.cite-box {
+  background: rgba(255, 250, 241, 0.8);
+  border: 1.5px solid var(--line);
+  border-radius: var(--radius-md);
+  padding: 16px;
+  font-family: 'Courier New', monospace;
+  font-size: 0.78rem;
+  line-height: 1.55;
+  word-wrap: break-word;
+}
+.copy-row { margin-top: 8px; display: flex; align-items: center; gap: 10px; }
+.copy-btn {
+  background: var(--text);
+  color: var(--surface-strong);
+  border: none;
+  padding: 8px 16px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: opacity 0.2s;
+}
+.copy-btn:hover { opacity: 0.7; }
+.copy-ok { font-size: 0.75rem; color: var(--teal); opacity: 0; transition: opacity 0.3s; }
+.copy-ok.show { opacity: 1; }
+
+/* ── REFS ── */
+details summary {
+  cursor: pointer;
+  font-weight: 700;
+  font-size: 0.92rem;
+  padding: 8px 0;
+  user-select: none;
+  color: var(--text);
+}
+.ref-list {
+  column-count: 2;
+  column-gap: 24px;
+  padding: 0 0 0 18px;
+  font-size: 0.8rem;
+  line-height: 1.7;
+  color: var(--muted);
+}
+.ref-list li { margin-bottom: 6px; break-inside: avoid; }
+
+/* ── LINKS ROW ── */
+.links-row {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  padding: 20px 0;
+  flex-wrap: wrap;
+}
+.links-row a {
+  text-decoration: none;
+  color: var(--muted);
+  font-size: 0.86rem;
+  font-weight: 600;
+  padding: 8px 16px;
+  border: 1.5px solid var(--line);
+  border-radius: 999px;
+  transition: background 0.18s, color 0.18s;
+}
+.links-row a:hover {
+  background: var(--text);
+  color: var(--surface-strong);
+}
+
+/* ── FOOTER ── */
+footer {
+  padding: 20px 0;
+  text-align: center;
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+
+/* ── METRICS BAR ── */
+.metrics {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  margin: 16px 0;
+}
+.metric-card {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.95), rgba(245, 245, 245, 0.95));
+  border: 1.5px solid var(--line);
+  border-radius: var(--radius-md);
+  padding: 18px 20px;
+  text-align: center;
+  box-shadow: var(--shadow);
+}
+.metric-value {
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: 1.6rem;
+  font-weight: 800;
+  color: var(--text);
+}
+.metric-label {
+  font-size: 0.76rem;
+  color: var(--muted);
+  margin-top: 4px;
+  font-weight: 600;
+}
+
+/* ── SKETCH SVG ── */
+.sketch-svg { stroke: currentColor; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+
+/* ── RESPONSIVE ── */
+@media (max-width: 900px) {
+  .hero-card { grid-template-columns: 1fr; padding: 32px; }
+  .hero-art { order: -1; }
+  .hero-art svg { max-width: 280px; }
+  .about-grid { grid-template-columns: 1fr; }
+  .taxonomia-steps { grid-template-columns: 1fr 1fr; }
+  .ch-grid { grid-template-columns: 1fr; }
+  .ch-card, .ch-card.wide { grid-template-columns: 1fr; }
+  .ch-illust { order: -1; }
+  .cite-row { grid-template-columns: 1fr; }
+  .metrics { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 600px) {
+  .page-shell { padding: 0 16px 16px; }
+  .hero-card { padding: 24px; border-radius: 24px; }
+  .section { padding: 24px; border-radius: 24px; }
+  .taxonomia-steps { grid-template-columns: 1fr; }
+  .art-card { grid-template-columns: 1fr; }
+  .art-badge { writing-mode: horizontal-tb; }
+  .ref-list { column-count: 1; }
+  .topbar { flex-wrap: wrap; }
+  .nav-links { gap: 2px; }
+  .nav-links a { font-size: 0.78rem; padding: 5px 8px; }
+  .metrics { grid-template-columns: 1fr 1fr; }
+}
+@media print {
+  .topbar, .ch-illust, .hero-art { display: none; }
+  .section { page-break-inside: avoid; box-shadow: none; border: 1px solid #ccc; }
+}
+</style>
+</head>
+<body>
+
+<div class="page-shell">
+
+<!-- ══ NAV ══ -->
+<nav class="topbar">
+  <a href="../" class="brand" style="text-decoration:none">
+    <span class="brand-mark">CA</span>
+    <div>
+      <strong>Carlos Artur Guimarães</strong>
+      <span>Dissertação de Mestrado</span>
+    </div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="../" class="back-link">← Portfólio</a></li>
+    <li><a href="#sobre">Sobre</a></li>
+    <li><a href="#artigo">Artigo</a></li>
+    <li><a href="#taxonomia">Taxonomia</a></li>
+    <li><a href="#capitulos">Capítulos</a></li>
+    <li><a href="#citacao">Citação</a></li>
+    <li><a href="#referencias">Referências</a></li>
+  </ul>
+</nav>
+
+<!-- ══ HERO ══ -->
+<div class="hero-card">
+  <div class="hero-text">
+    <p class="eyebrow">Mestrado · PPgITE / UFRN · 2022</p>
+    <h1>Integrando o Pensamento Computacional ao Currículo</h1>
+    <p class="hero-sub">Formação Docente Baseada no Desenvolvimento de Jogos Digitais</p>
+    <div class="hero-meta-grid">
+      <span><strong>Autor</strong> Carlos Artur de S. Guimarães</span>
+      <span><strong>Orientador</strong> Prof. Dr. Charles A. G. Madeira</span>
+      <span><strong>Instituição</strong> UFRN · Instituto Metrópole Digital</span>
+      <span><strong>Programa</strong> PPgITE · Mestrado Profissional</span>
+    </div>
+  </div>
+  <div class="hero-art">
+    <svg viewBox="0 0 400 320" class="sketch-svg" xmlns="http://www.w3.org/2000/svg" stroke-width="1.6">
+      <circle cx="355" cy="40" r="16" stroke-width="1"/>
+      <line x1="355" y1="18" x2="355" y2="12" stroke-width=".7"/>
+      <line x1="355" y1="62" x2="355" y2="68" stroke-width=".7"/>
+      <line x1="333" y1="40" x2="327" y2="40" stroke-width=".7"/>
+      <line x1="377" y1="40" x2="383" y2="40" stroke-width=".7"/>
+      <line x1="343" y1="28" x2="339" y2="24" stroke-width=".6"/>
+      <line x1="367" y1="52" x2="371" y2="56" stroke-width=".6"/>
+      <path d="M290 55 Q295 48 300 55" stroke-width=".8"/>
+      <path d="M305 50 Q310 43 315 50" stroke-width=".7"/>
+      <path d="M30 165 L170 165" stroke-width="2"/>
+      <path d="M170 165 L370 175" stroke-width="2"/>
+      <line x1="170" y1="165" x2="170" y2="75" stroke-width="2.5"/>
+      <line x1="170" y1="82" x2="50" y2="165" stroke-width=".7"/>
+      <line x1="170" y1="95" x2="70" y2="165" stroke-width=".7"/>
+      <line x1="170" y1="108" x2="90" y2="165" stroke-width=".7"/>
+      <line x1="170" y1="121" x2="110" y2="165" stroke-width=".7"/>
+      <line x1="170" y1="134" x2="130" y2="165" stroke-width=".7"/>
+      <line x1="170" y1="147" x2="150" y2="165" stroke-width=".7"/>
+      <line x1="170" y1="82" x2="290" y2="172" stroke-width=".7"/>
+      <line x1="170" y1="95" x2="270" y2="171" stroke-width=".7"/>
+      <line x1="170" y1="108" x2="250" y2="170" stroke-width=".7"/>
+      <line x1="170" y1="121" x2="230" y2="169" stroke-width=".7"/>
+      <line x1="170" y1="134" x2="210" y2="168" stroke-width=".7"/>
+      <line x1="170" y1="147" x2="190" y2="167" stroke-width=".7"/>
+      <line x1="60" y1="165" x2="60" y2="195" stroke-width="1.3"/>
+      <line x1="120" y1="165" x2="120" y2="195" stroke-width="1.3"/>
+      <line x1="230" y1="169" x2="230" y2="195" stroke-width="1.3"/>
+      <line x1="320" y1="173" x2="320" y2="195" stroke-width="1.3"/>
+      <path d="M0 195 Q100 190 200 195 Q300 200 400 192" stroke-width="1"/>
+      <path d="M0 202 Q120 198 250 203 Q350 207 400 200" stroke-width=".5" stroke-dasharray="5 4"/>
+      <path d="M80 198 Q85 195 90 198" stroke-width=".5"/>
+      <path d="M200 200 Q205 197 210 200" stroke-width=".5"/>
+      <path d="M310 198 Q315 195 320 198" stroke-width=".5"/>
+      <polygon points="28,210 38,206 48,210 48,220 28,220" stroke-width="1.3"/>
+      <polygon points="23,213 28,210 28,220 23,217" stroke-width="1"/>
+      <polygon points="53,213 48,210 48,220 53,217" stroke-width="1"/>
+      <line x1="33" y1="206" x2="33" y2="200" stroke-width=".9"/>
+      <path d="M33 200 L40 202 L33 204" stroke-width=".6" fill="currentColor"/>
+      <path d="M280 210 Q320 205 370 210 Q390 212 400 210" stroke-width="1"/>
+      <path d="M350 210 Q352 185 348 160" stroke-width="1.8"/>
+      <path d="M348 160 Q335 150 330 154" stroke-width="1.1"/>
+      <path d="M348 160 Q355 148 362 152" stroke-width="1.1"/>
+      <path d="M348 160 Q340 145 333 144" stroke-width="1.1"/>
+      <path d="M348 160 Q360 150 365 158" stroke-width="1"/>
+      <circle cx="346" cy="162" r="3" stroke-width=".9"/>
+      <path d="M240 192 L260 192 L263 196 L237 196Z" stroke-width="1"/>
+      <line x1="250" y1="192" x2="250" y2="175" stroke-width=".8"/>
+      <path d="M250 175 L262 185 L250 192" stroke-width=".7"/>
+      <circle cx="310" cy="230" r="11" stroke-width="1.5"/>
+      <path d="M300 224 Q297 217 302 215 Q307 213 312 215 Q317 213 320 217 Q322 224" stroke-width="1"/>
+      <circle cx="307" cy="229" r="1.2" fill="currentColor"/>
+      <circle cx="314" cy="229" r="1.2" fill="currentColor"/>
+      <path d="M308 234 Q311 237 314 234" stroke-width=".8"/>
+      <line x1="310" y1="241" x2="310" y2="265" stroke-width="1.4"/>
+      <path d="M310 250 Q298 255 293 260" stroke-width="1.2"/>
+      <path d="M310 250 Q322 255 327 260" stroke-width="1.2"/>
+      <path d="M310 265 Q303 272 298 278" stroke-width="1.3"/>
+      <path d="M310 265 Q317 272 322 278" stroke-width="1.3"/>
+      <rect x="290" y="262" width="40" height="4" rx="1" stroke-width="1"/>
+      <path d="M294 262 L297 248 L323 248 L326 262" stroke-width="1.1"/>
+      <line x1="301" y1="253" x2="315" y2="253" stroke-width=".5"/>
+      <line x1="302" y1="256" x2="318" y2="256" stroke-width=".5"/>
+      <circle cx="100" cy="230" r="12" stroke-width="1.5"/>
+      <circle cx="100" cy="216" r="7" stroke-width=".9"/>
+      <circle cx="97" cy="229" r="1.2" fill="currentColor"/>
+      <circle cx="104" cy="229" r="1.2" fill="currentColor"/>
+      <path d="M97 234 Q100 237 103 234" stroke-width=".8"/>
+      <line x1="100" y1="242" x2="100" y2="275" stroke-width="1.5"/>
+      <path d="M100 252 Q85 258 80 262" stroke-width="1.2"/>
+      <path d="M100 252 Q115 245 125 240" stroke-width="1.2"/>
+      <line x1="100" y1="275" x2="92" y2="298" stroke-width="1.3"/>
+      <line x1="100" y1="275" x2="108" y2="298" stroke-width="1.3"/>
+      <circle cx="140" cy="240" r="9" stroke-width="1.3"/>
+      <path d="M132 236 Q131 230 136 228 Q141 227 145 229 Q148 232 148 236" stroke-width=".9"/>
+      <circle cx="137" cy="239" r="1" fill="currentColor"/>
+      <circle cx="143" cy="239" r="1" fill="currentColor"/>
+      <line x1="140" y1="249" x2="140" y2="272" stroke-width="1.2"/>
+      <path d="M140 257 Q130 262 126 266" stroke-width="1"/>
+      <path d="M140 257 Q150 262 154 266" stroke-width="1"/>
+      <line x1="140" y1="272" x2="134" y2="292" stroke-width="1.1"/>
+      <line x1="140" y1="272" x2="146" y2="292" stroke-width="1.1"/>
+      <path d="M0 285 Q50 278 100 283 Q150 288 200 282 Q260 276 320 280 Q370 284 400 278" stroke-width=".8"/>
+      <line x1="210" y1="282" x2="210" y2="260" stroke-width="1.3"/>
+      <path d="M210 270 Q202 265 200 258" stroke-width="1"/>
+      <path d="M210 268 Q218 263 220 256" stroke-width="1"/>
+      <circle cx="340" cy="218" r="14" stroke-width=".7" stroke-dasharray="2.5 2"/>
+      <path d="M335 214 L339 218 L335 222" stroke-width=".6"/>
+      <circle cx="345" cy="216" r="3" stroke-width=".5"/>
+      <line x1="345" y1="212" x2="345" y2="220" stroke-width=".3"/>
+    </svg>
+  </div>
+</div>
+
+<!-- ══ MÉTRICAS ══ -->
+<div class="metrics">
+  <div class="metric-card"><span class="metric-value">225</span><span class="metric-label">Professores inscritos</span></div>
+  <div class="metric-card"><span class="metric-value">60h</span><span class="metric-label">Carga horária · 5 módulos</span></div>
+  <div class="metric-card"><span class="metric-value">-56%</span><span class="metric-label">Redução de evasão</span></div>
+  <div class="metric-card"><span class="metric-value">A2</span><span class="metric-label">Artigo RBIE · Qualis CAPES</span></div>
+</div>
+
+<!-- ══ SOBRE ══ -->
+<div class="section" id="sobre">
+  <p class="section-label">Contexto da pesquisa</p>
+  <h2>Sobre a Dissertação</h2>
+  <div class="about-grid">
+    <div>
+      <p>Esta dissertação investiga como a criação de jogos digitais pode funcionar como vetor de formação docente em Pensamento Computacional (PC), articulando uma rede de colaboração entre universidade, secretaria de educação e escolas públicas do Rio Grande do Norte. O trabalho fundamenta-se no construcionismo de Seymour Papert e no modelo TPACK (Technological Pedagogical Content Knowledge) de Mishra e Koehler, demonstrando que quando professores projetam e implementam soluções educacionais autênticas — como jogos no Scratch — desenvolvem competências integradas que transcendem a mera transferência técnica.</p>
+      <p>Através de uma abordagem Design Science Research (DSR) com métodos mistos quali-quantitativos, a pesquisa analisa a implementação do Programa PENSA-RN: um curso de 60 horas em 5 módulos EaD que capacitou 225 educadores dos anos finais do Ensino Fundamental. A pesquisa também produz a Estrutura Taxonômica Integrada (PC × Bloom × Jogos), um modelo que articula competências do PC com níveis cognitivos de Bloom e complexidade de design de jogos educacionais.</p>
+    </div>
+    <div>
+      <p>Os resultados revelam um fenômeno crítico: dos 225 inscritos, 155 não acessaram a plataforma na primeira semana ("evasão silenciosa"). Através de um ecossistema de alto suporte humano — WhatsApp, webinars síncronos, tutoria ativa e comunicação proativa — os não-acessos caíram para 68 em três semanas (queda de 56%). O "núcleo resiliente" que permaneceu demonstrou aprofundamento conceitual crescente.</p>
+      <p>Esse grupo produziu artefatos de qualidade excepcional: jogos complexos no Scratch com planos de aula maduros integrando os quatro pilares do PC a componentes como Matemática, Ciências e Língua Portuguesa. A conclusão central: o sucesso da formação docente em PC reside não apenas no conteúdo, mas fundamentalmente no suporte humano, na mediação socioafetiva e na estruturação de comunidades de prática permanentes.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ══ ARTIGO ══ -->
+<div class="section" id="artigo">
+  <p class="section-label">Publicação derivada</p>
+  <h2>Artigo RBIE — Qualis A2/CAPES</h2>
+  <p style="font-size:.9rem;color:var(--muted);margin-bottom:8px;max-width:70ch">A pesquisa deu origem a um artigo na RBIE — principal periódico de Informática na Educação no Brasil.</p>
+  <div class="art-card">
+    <div class="art-badge">RBIE · 2021 · EduComp</div>
+    <div class="art-body">
+      <h3>Capacitando Professores no Programa Norte-rio-grandense de Pensamento Computacional</h3>
+      <p><strong>Autores:</strong> Jeanne da S. B. Bulcão, Charles A. G. Madeira, Carlos A. S. Guimarães, Crisiany A. de Sousa</p>
+      <p><strong>Periódico:</strong> Revista Brasileira de Informática na Educação, v. 29, p. 1178–1201, 2021</p>
+      <p><strong>DOI:</strong> <a href="https://doi.org/10.5753/rbie.2021.2120" target="_blank">10.5753/rbie.2021.2120</a></p>
+      <p><strong>Palavras-chave:</strong> Formação Continuada · Ensino Fundamental · Pensamento Computacional · Metodologias Ativas</p>
+      <p style="margin-top:8px;color:var(--text)">O artigo relata a experiência do curso de formação continuada do PENSA-RN com 225 professores dos anos finais do Ensino Fundamental, unindo aprendizagem baseada em resolução de problemas, computação desplugada, jogos digitais e programação visual com Scratch. A pesquisa documenta como o curso combateu a evasão silenciosa através de um ecossistema de suporte humano — WhatsApp, webinars síncronos, tutoria ativa — reduzindo os não-acessos em 56% em três semanas.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ══ TAXONOMIA ══ -->
+<div class="section" id="taxonomia">
+  <p class="section-label">Produto técnico</p>
+  <h2>Taxonomia PC × Bloom × Jogos</h2>
+  <p style="font-size:.9rem;color:var(--muted);margin-bottom:8px;max-width:70ch">A dissertação produziu um modelo conceitual original — a Estrutura Taxonômica Integrada — que funciona como um "funil de design" guiando o professor-autor em quatro etapas progressivas.</p>
+  <div class="taxonomia-steps">
+    <div class="tax-step">
+      <div class="tax-num">1</div>
+      <h4>Habilidade da BNCC</h4>
+      <p>Ponto de partida curricular. O professor identifica qual habilidade ou conteúdo da BNCC deseja que os estudantes desenvolvam.</p>
+    </div>
+    <div class="tax-step">
+      <div class="tax-num">2</div>
+      <h4>Taxonomia de Bloom</h4>
+      <p>Análise do verbo-chave (classificar, construir, avaliar) nos seis níveis cognitivos: Lembrar, Entender, Aplicar, Analisar, Avaliar e Criar.</p>
+    </div>
+    <div class="tax-step">
+      <div class="tax-num">3</div>
+      <h4>Pilares do PC</h4>
+      <p>Decomposição estrutura as fases, Padrões inspiram regras, Abstração define elementos essenciais e Algoritmos estruturam a lógica.</p>
+    </div>
+    <div class="tax-step">
+      <div class="tax-num">4</div>
+      <h4>O Jogo Educacional</h4>
+      <p>Artefato digital cuja mecânica reflete Bloom, o conteúdo da BNCC e as diretrizes do eixo de Computação de forma integrada.</p>
+    </div>
+  </div>
+  <p style="font-size:.84rem;color:var(--muted);margin-top:16px;max-width:75ch"><strong style="color:var(--text)">Exemplo:</strong> Se a habilidade exigir o nível "Criar", o aluno elabora o algoritmo de movimento de um personagem — planejando a sequência lógica de blocos no Scratch (andar, pular, coletar moedas, reagir a obstáculos) — integrando tecnologia, pedagogia e conteúdo simultaneamente.</p>
+</div>
+
+<!-- ══ CAPÍTULOS ══ -->
+<div class="section" id="capitulos">
+  <p class="section-label">Estrutura da dissertação</p>
+  <h2>Capítulos</h2>
+  <div class="ch-grid">
+
+    <!-- CH1 -->
+    <div class="ch-card">
+      <div class="ch-content">
+        <div class="ch-num">Capítulo 1</div>
+        <h3>Introdução</h3>
+        <p>Contextualiza o impacto da sociedade digital e a emergência do PC como competência transversal. Delimita o hiato entre as diretrizes da BNCC e a insuficiência de formação docente eficaz para implementá-las. Justifica o uso de jogos digitais como estratégia construcionista.</p>
+        <div class="tags"><span class="tag">Sociedade Digital</span><span class="tag">BNCC</span><span class="tag">Formação Docente</span><span class="tag">Construcionismo</span></div>
+      </div>
+      <div class="ch-illust">
+        <svg viewBox="0 0 280 240" class="sketch-svg" xmlns="http://www.w3.org/2000/svg" stroke-width="1.5">
+          <rect x="15" y="15" width="110" height="75" stroke-width="1.2"/>
+          <line x1="70" y1="15" x2="70" y2="90" stroke-width=".6"/>
+          <line x1="15" y1="52" x2="125" y2="52" stroke-width=".6"/>
+          <line x1="25" y1="48" x2="115" y2="48" stroke-width="1"/>
+          <line x1="65" y1="48" x2="65" y2="28" stroke-width="1.2"/>
+          <line x1="65" y1="30" x2="35" y2="48" stroke-width=".5"/>
+          <line x1="65" y1="30" x2="95" y2="48" stroke-width=".5"/>
+          <line x1="65" y1="36" x2="45" y2="48" stroke-width=".5"/>
+          <line x1="65" y1="36" x2="85" y2="48" stroke-width=".5"/>
+          <path d="M105 48 Q107 38 104 25" stroke-width=".9"/>
+          <path d="M104 25 Q98 20 96 23" stroke-width=".6"/>
+          <path d="M104 25 Q108 18 112 20" stroke-width=".6"/>
+          <circle cx="180" cy="52" r="11" stroke-width="1.4"/>
+          <circle cx="180" cy="40" r="6" stroke-width=".8"/>
+          <circle cx="177" cy="51" r="1" fill="currentColor"/>
+          <circle cx="183" cy="51" r="1" fill="currentColor"/>
+          <path d="M178 56 Q180 58 183 56" stroke-width=".7"/>
+          <line x1="180" y1="63" x2="180" y2="95" stroke-width="1.3"/>
+          <path d="M180 73 Q168 78 162 82" stroke-width="1.1"/>
+          <path d="M180 73 Q192 68 200 63" stroke-width="1.1"/>
+          <rect x="200" y="30" width="65" height="45" stroke-width="1.2"/>
+          <text x="210" y="50" font-size="7" fill="currentColor" stroke="none" font-weight="600">BNCC</text>
+          <text x="210" y="62" font-size="5.5" fill="currentColor" stroke="none">Computação</text>
+          <circle cx="70" cy="145" r="9"/>
+          <path d="M62 140 Q60 134 65 132 Q70 130 75 132 Q80 134 78 140" stroke-width=".9"/>
+          <circle cx="67" cy="144" r="1" fill="currentColor"/>
+          <circle cx="73" cy="144" r="1" fill="currentColor"/>
+          <line x1="70" y1="154" x2="70" y2="175" stroke-width="1.2"/>
+          <rect x="50" y="172" width="40" height="4" stroke-width=".9"/>
+          <circle cx="150" cy="145" r="9"/>
+          <circle cx="147" cy="144" r="1" fill="currentColor"/>
+          <circle cx="153" cy="144" r="1" fill="currentColor"/>
+          <line x1="150" y1="154" x2="150" y2="175" stroke-width="1.2"/>
+          <rect x="130" y="172" width="40" height="4" stroke-width=".9"/>
+          <circle cx="230" cy="145" r="9"/>
+          <circle cx="227" cy="144" r="1" fill="currentColor"/>
+          <circle cx="233" cy="144" r="1" fill="currentColor"/>
+          <line x1="230" y1="154" x2="230" y2="175" stroke-width="1.2"/>
+          <rect x="210" y="172" width="40" height="4" stroke-width=".9"/>
+          <path d="M218 172 L220 164 L240 164 L242 172" stroke-width=".8"/>
+          <path d="M250 120 Q256 113 262 120" stroke-width=".7"/>
+          <path d="M247 124 Q256 113 265 124" stroke-width=".6"/>
+          <circle cx="38" cy="120" r="10" stroke-width=".7"/>
+          <ellipse cx="38" cy="120" rx="4.5" ry="10" stroke-width=".4"/>
+          <line x1="28" y1="120" x2="48" y2="120" stroke-width=".3"/>
+        </svg>
+      </div>
+    </div>
+
+    <!-- CH2 -->
+    <div class="ch-card">
+      <div class="ch-content">
+        <div class="ch-num">Capítulo 2</div>
+        <h3>Fundamentação Teórica</h3>
+        <p>Evolução do PC desde Papert até Wing. Aprofunda os quatro pilares: abstração, decomposição, padrões e algoritmos. Introduz o TPACK como framework para integrar tecnologia, pedagogia e conteúdo.</p>
+        <div class="tags"><span class="tag">Construcionismo</span><span class="tag">Papert</span><span class="tag">Wing</span><span class="tag">TPACK</span><span class="tag">Cidadania Digital</span></div>
+      </div>
+      <div class="ch-illust">
+        <svg viewBox="0 0 280 240" class="sketch-svg" xmlns="http://www.w3.org/2000/svg" stroke-width="1.5">
+          <circle cx="140" cy="48" r="22" stroke-width=".9"/>
+          <circle cx="124" cy="68" r="22" stroke-width=".9"/>
+          <circle cx="156" cy="68" r="22" stroke-width=".9"/>
+          <text x="133" y="38" font-size="7.5" fill="currentColor" stroke="none" font-weight="700">T</text>
+          <text x="109" y="78" font-size="7.5" fill="currentColor" stroke="none" font-weight="700">P</text>
+          <text x="159" y="78" font-size="7.5" fill="currentColor" stroke="none" font-weight="700">C</text>
+          <circle cx="65" cy="125" r="11"/>
+          <circle cx="65" cy="119" r="15" stroke-width=".8" stroke-dasharray="2 1.5"/>
+          <circle cx="62" cy="124" r="1.1" fill="currentColor"/>
+          <circle cx="69" cy="124" r="1.1" fill="currentColor"/>
+          <line x1="65" y1="136" x2="65" y2="162" stroke-width="1.3"/>
+          <rect x="38" y="152" width="14" height="11" stroke-width=".9"/>
+          <rect x="52" y="152" width="14" height="11" stroke-width=".9"/>
+          <rect x="45" y="141" width="14" height="11" stroke-width=".9"/>
+          <circle cx="190" cy="125" r="11"/>
+          <path d="M201 122 Q208 119 212 124 Q213 131 207 133" stroke-width="1"/>
+          <circle cx="186" cy="124" r="1.1" fill="currentColor"/>
+          <circle cx="193" cy="124" r="1.1" fill="currentColor"/>
+          <line x1="190" y1="136" x2="190" y2="162" stroke-width="1.3"/>
+          <line x1="155" y1="165" x2="225" y2="165" stroke-width="1.2"/>
+          <path d="M172 165 L175 150 L205 150 L208 165" stroke-width="1"/>
+          <circle cx="190" cy="156" r="4.5" stroke-width=".7"/>
+          <path d="M186 152 L184 148" stroke-width=".6"/>
+          <path d="M194 152 L196 148" stroke-width=".6"/>
+          <line x1="20" y1="210" x2="260" y2="210" stroke-width=".8"/>
+          <polygon points="260,210 255,207 255,213" fill="currentColor" stroke="none"/>
+          <text x="20" y="207" font-size="6" fill="currentColor" stroke="none">Papert 1980</text>
+          <text x="120" y="207" font-size="6" fill="currentColor" stroke="none">Wing 2006</text>
+          <text x="215" y="207" font-size="6" fill="currentColor" stroke="none">BNCC 2017</text>
+          <circle cx="45" cy="210" r="2.5" fill="currentColor"/>
+          <circle cx="145" cy="210" r="2.5" fill="currentColor"/>
+          <circle cx="240" cy="210" r="2.5" fill="currentColor"/>
+        </svg>
+      </div>
+    </div>
+
+    <!-- CH3 -->
+    <div class="ch-card">
+      <div class="ch-content">
+        <div class="ch-num">Capítulo 3</div>
+        <h3>Revisão Sistemática</h3>
+        <p>Mapeia o estado da arte sobre formação de professores em PC via jogos digitais (Kitchenham/PRISMA). Achados: prevalência de Scratch e PBL, impactos positivos em TPACK, mas carência de estudos longitudinais.</p>
+        <div class="tags"><span class="tag">Kitchenham</span><span class="tag">PRISMA</span><span class="tag">Scratch</span><span class="tag">PBL</span></div>
+      </div>
+      <div class="ch-illust">
+        <svg viewBox="0 0 280 240" class="sketch-svg" xmlns="http://www.w3.org/2000/svg" stroke-width="1.5">
+          <circle cx="75" cy="95" r="11"/>
+          <circle cx="72" cy="94" r="1.1" fill="currentColor"/>
+          <circle cx="79" cy="94" r="1.1" fill="currentColor"/>
+          <line x1="75" y1="106" x2="75" y2="138" stroke-width="1.3"/>
+          <path d="M75 116 Q88 112 100 105" stroke-width="1.1"/>
+          <circle cx="112" cy="96" r="13" stroke-width="1.2"/>
+          <line x1="103" y1="105" x2="94" y2="116" stroke-width="1.4"/>
+          <rect x="38" y="128" width="25" height="5" rx="1" stroke-width=".9"/>
+          <rect x="40" y="123" width="23" height="5" rx="1" stroke-width=".8"/>
+          <rect x="39" y="118" width="24" height="5" rx="1" stroke-width=".7"/>
+          <rect x="165" y="30" width="90" height="20" stroke-width="1"/>
+          <text x="185" y="44" font-size="7.5" fill="currentColor" stroke="none">2.847</text>
+          <line x1="175" y1="50" x2="185" y2="72" stroke-width=".7"/>
+          <line x1="245" y1="50" x2="235" y2="72" stroke-width=".7"/>
+          <rect x="185" y="72" width="50" height="18" stroke-width=".9"/>
+          <text x="198" y="85" font-size="7" fill="currentColor" stroke="none">384</text>
+          <line x1="192" y1="90" x2="198" y2="110" stroke-width=".7"/>
+          <line x1="228" y1="90" x2="222" y2="110" stroke-width=".7"/>
+          <rect x="198" y="110" width="24" height="16" stroke-width=".8"/>
+          <text x="204" y="122" font-size="7" fill="currentColor" stroke="none">42</text>
+          <path d="M155 70 L159 76 L167 66" stroke-width="1.1"/>
+          <path d="M155 95 L159 101 L167 91" stroke-width="1.1"/>
+          <path d="M155 117 L159 123 L167 113" stroke-width="1.1"/>
+        </svg>
+      </div>
+    </div>
+
+    <!-- CH4 -->
+    <div class="ch-card">
+      <div class="ch-content">
+        <div class="ch-num">Capítulo 4</div>
+        <h3>Metodologia</h3>
+        <p>Design Science Research (DSR) com métodos mistos: dados do Moodle, questionários pré/pós-teste e avaliação via rubricas TPACK. Natureza iterativa permitiu adaptação em tempo real.</p>
+        <div class="tags"><span class="tag">DSR</span><span class="tag">Métodos Mistos</span><span class="tag">Moodle</span><span class="tag">Rubricas TPACK</span></div>
+      </div>
+      <div class="ch-illust">
+        <svg viewBox="0 0 280 240" class="sketch-svg" xmlns="http://www.w3.org/2000/svg" stroke-width="1.5">
+          <rect x="60" y="40" width="160" height="90" stroke-width="1.1"/>
+          <circle cx="140" cy="83" r="30" stroke-width=".7" stroke-dasharray="3 2.5"/>
+          <text x="118" y="72" font-size="7" fill="currentColor" stroke="none">Identificar</text>
+          <text x="147" y="90" font-size="7" fill="currentColor" stroke="none">Projetar</text>
+          <text x="118" y="105" font-size="7" fill="currentColor" stroke="none">Avaliar</text>
+          <path d="M155 62 Q172 72 162 88" stroke-width=".6"/>
+          <polygon points="162,88 165,84 160,85" fill="currentColor" stroke="none"/>
+          <path d="M158 100 Q140 112 124 98" stroke-width=".6"/>
+          <polygon points="124,98 127,102 122,101" fill="currentColor" stroke="none"/>
+          <path d="M122 72 Q132 58 150 65" stroke-width=".6"/>
+          <polygon points="150,65 146,63 147,68" fill="currentColor" stroke="none"/>
+          <circle cx="70" cy="175" r="9"/>
+          <circle cx="67" cy="174" r=".9" fill="currentColor"/>
+          <circle cx="73" cy="174" r=".9" fill="currentColor"/>
+          <line x1="70" y1="184" x2="70" y2="205" stroke-width="1.2"/>
+          <rect x="53" y="198" width="10" height="13" stroke-width=".7"/>
+          <circle cx="140" cy="175" r="9"/>
+          <circle cx="137" cy="174" r=".9" fill="currentColor"/>
+          <circle cx="143" cy="174" r=".9" fill="currentColor"/>
+          <line x1="140" y1="184" x2="140" y2="205" stroke-width="1.2"/>
+          <circle cx="210" cy="175" r="9"/>
+          <circle cx="207" cy="174" r=".9" fill="currentColor"/>
+          <circle cx="213" cy="174" r=".9" fill="currentColor"/>
+          <line x1="210" y1="184" x2="210" y2="205" stroke-width="1.2"/>
+          <rect x="198" y="198" width="18" height="14" stroke-width=".6"/>
+          <rect x="200" y="206" width="3.5" height="6" fill="currentColor" stroke="none"/>
+          <rect x="205" y="202" width="3.5" height="10" fill="currentColor" stroke="none"/>
+          <rect x="210" y="204" width="3.5" height="8" fill="currentColor" stroke="none"/>
+        </svg>
+      </div>
+    </div>
+
+    <!-- CH5 (wide) -->
+    <div class="ch-card wide">
+      <div class="ch-content">
+        <div class="ch-num">Capítulo 5</div>
+        <h3>O PENSA-RN e o Artefato Educacional</h3>
+        <p>Apresenta o Programa PENSA-RN (UFRN/IMD + Secretaria de Educação do RN) e o artefato central: curso de 60 horas em 5 módulos EaD — desde fundamentos teóricos e computação desplugada até criação de jogos no Scratch e aplicação curricular. Também apresenta a Estrutura Taxonômica Integrada (PC × Bloom × Jogos Digitais), o "funil de design" que parte da habilidade da BNCC, mapeia o nível cognitivo de Bloom, aplica os pilares do PC e resulta no jogo educacional como artefato integrado.</p>
+        <div class="tags"><span class="tag">PENSA-RN</span><span class="tag">EaD</span><span class="tag">Scratch</span><span class="tag">60h</span><span class="tag">Taxonomia PC×Bloom×Jogos</span></div>
+      </div>
+      <div class="ch-illust">
+        <svg viewBox="0 0 280 240" class="sketch-svg" xmlns="http://www.w3.org/2000/svg" stroke-width="1.5">
+          <path d="M55 12 L225 12 L220 25 L225 38 L55 38 L60 25Z" stroke-width="1"/>
+          <text x="95" y="29" font-size="10" font-weight="700" fill="currentColor" stroke="none">PENSA-RN</text>
+          <circle cx="55" cy="72" r="11"/>
+          <circle cx="55" cy="59" r="6" stroke-width=".8"/>
+          <circle cx="52" cy="71" r="1" fill="currentColor"/>
+          <circle cx="58" cy="71" r="1" fill="currentColor"/>
+          <line x1="55" y1="83" x2="55" y2="115" stroke-width="1.3"/>
+          <path d="M55 93 Q42 98 37 102" stroke-width="1.1"/>
+          <path d="M55 93 Q70 88 82 84" stroke-width="1.1"/>
+          <circle cx="130" cy="78" r="9"/>
+          <circle cx="127" cy="77" r=".9" fill="currentColor"/>
+          <circle cx="133" cy="77" r=".9" fill="currentColor"/>
+          <line x1="130" y1="87" x2="130" y2="110" stroke-width="1.2"/>
+          <rect x="112" y="108" width="36" height="25" stroke-width="1"/>
+          <circle cx="130" cy="119" r="5.5" stroke-width=".7"/>
+          <path d="M125 114 L123 110" stroke-width=".6"/>
+          <path d="M135 114 L137 110" stroke-width=".6"/>
+          <circle cx="200" cy="78" r="9"/>
+          <circle cx="197" cy="77" r=".9" fill="currentColor"/>
+          <circle cx="203" cy="77" r=".9" fill="currentColor"/>
+          <line x1="200" y1="87" x2="200" y2="110" stroke-width="1.2"/>
+          <rect x="182" y="108" width="36" height="25" stroke-width="1"/>
+          <line x1="187" y1="115" x2="205" y2="115" stroke-width=".5"/>
+          <line x1="189" y1="119" x2="210" y2="119" stroke-width=".5"/>
+          <line x1="189" y1="123" x2="203" y2="123" stroke-width=".5"/>
+          <ellipse cx="55" cy="175" rx="18" ry="6" stroke-width=".9"/>
+          <text x="49" y="178" font-size="6" fill="currentColor" stroke="none">M1</text>
+          <ellipse cx="100" cy="168" rx="18" ry="6" stroke-width=".9"/>
+          <text x="94" y="171" font-size="6" fill="currentColor" stroke="none">M2</text>
+          <ellipse cx="145" cy="175" rx="18" ry="6" stroke-width=".9"/>
+          <text x="139" y="178" font-size="6" fill="currentColor" stroke="none">M3</text>
+          <ellipse cx="190" cy="168" rx="18" ry="6" stroke-width=".9"/>
+          <text x="184" y="171" font-size="6" fill="currentColor" stroke="none">M4</text>
+          <ellipse cx="235" cy="175" rx="18" ry="6" stroke-width=".9"/>
+          <text x="229" y="178" font-size="6" fill="currentColor" stroke="none">M5</text>
+          <path d="M73 174 L80 170" stroke-width=".6"/>
+          <path d="M118 169 L125 173" stroke-width=".6"/>
+          <path d="M163 174 L170 170" stroke-width=".6"/>
+          <path d="M208 169 L215 173" stroke-width=".6"/>
+          <text x="30" y="190" font-size="4.5" fill="currentColor" stroke="none">Fundamentos</text>
+          <text x="82" y="183" font-size="4.5" fill="currentColor" stroke="none">Desplugada</text>
+          <text x="131" y="190" font-size="4.5" fill="currentColor" stroke="none">Scratch</text>
+          <text x="177" y="183" font-size="4.5" fill="currentColor" stroke="none">Jogos</text>
+          <text x="218" y="190" font-size="4.5" fill="currentColor" stroke="none">Aplicação</text>
+        </svg>
+      </div>
+    </div>
+
+    <!-- CH6 -->
+    <div class="ch-card">
+      <div class="ch-content">
+        <div class="ch-num">Capítulo 6</div>
+        <h3>Resultados e Discussões</h3>
+        <p>Evasão silenciosa: 155/225 não acessaram na primeira semana. Ecossistema de suporte (WhatsApp, webinars, tutoria ativa) reduziu não-acessos em 56%. O "núcleo resiliente" produziu jogos complexos com maturidade TPACK.</p>
+        <div class="tags"><span class="tag">Evasão Silenciosa</span><span class="tag">Funil Qualitativo</span><span class="tag">Núcleo Resiliente</span><span class="tag">WhatsApp</span></div>
+      </div>
+      <div class="ch-illust">
+        <svg viewBox="0 0 280 240" class="sketch-svg" xmlns="http://www.w3.org/2000/svg" stroke-width="1.5">
+          <rect x="10" y="30" width="25" height="3" stroke-width=".6" opacity=".25"/>
+          <rect x="45" y="35" width="25" height="3" stroke-width=".6" opacity=".25"/>
+          <rect x="10" y="55" width="25" height="3" stroke-width=".6" opacity=".2"/>
+          <text x="10" y="22" font-size="7" fill="currentColor" stroke="none" opacity=".5">225</text>
+          <line x1="30" y1="20" x2="55" y2="20" stroke-width=".6"/>
+          <polygon points="55,20 51,17 51,23" fill="currentColor" stroke="none"/>
+          <text x="58" y="22" font-size="7" fill="currentColor" stroke="none" font-weight="700">157</text>
+          <rect x="90" y="18" width="22" height="38" rx="3" stroke-width=".9"/>
+          <circle cx="101" cy="52" r="2" stroke-width=".5"/>
+          <rect x="93" y="22" width="16" height="26" stroke-width=".5"/>
+          <rect x="95" y="25" width="10" height="4" rx="1" stroke-width=".4"/>
+          <rect x="98" y="31" width="8" height="4" rx="1" stroke-width=".4"/>
+          <rect x="95" y="37" width="11" height="4" rx="1" stroke-width=".4"/>
+          <line x1="115" y1="37" x2="140" y2="37" stroke-width=".8"/>
+          <polygon points="140,37 136,34 136,40" fill="currentColor" stroke="none"/>
+          <circle cx="160" cy="80" r="10"/>
+          <circle cx="157" cy="79" r="1" fill="currentColor"/>
+          <circle cx="163" cy="79" r="1" fill="currentColor"/>
+          <path d="M157 84 Q160 87 163 84" stroke-width=".8"/>
+          <line x1="160" y1="90" x2="160" y2="118" stroke-width="1.3"/>
+          <path d="M160 98 Q148 92 143 84" stroke-width="1.1"/>
+          <path d="M160 98 Q172 92 177 84" stroke-width="1.1"/>
+          <polygon points="141,80 143,76 145,80 140,78 146,78" fill="currentColor" stroke="none"/>
+          <polygon points="179,80 181,76 183,80 178,78 184,78" fill="currentColor" stroke="none"/>
+          <rect x="146" y="138" width="28" height="3" stroke-width=".8"/>
+          <path d="M149 138 L151 126 L169 126 L171 138" stroke-width=".9"/>
+          <rect x="154" y="130" width="4" height="5" fill="currentColor" stroke="none"/>
+          <rect x="161" y="132" width="6" height="2" stroke-width=".4"/>
+          <path d="M30 175 L110 175 L95 190 L45 190Z" stroke-width=".9"/>
+          <text x="52" y="186" font-size="6" fill="currentColor" stroke="none">225</text>
+          <path d="M95 190 L85 205 L55 205 L45 190" stroke-width=".8"/>
+          <text x="58" y="201" font-size="6" fill="currentColor" stroke="none">157</text>
+          <path d="M85 205 L78 218 L62 218 L55 205" stroke-width=".7"/>
+          <text x="62" y="215" font-size="5.5" fill="currentColor" stroke="none" font-weight="700">Núcleo</text>
+        </svg>
+      </div>
+    </div>
+
+    <!-- CH7 -->
+    <div class="ch-card">
+      <div class="ch-content">
+        <div class="ch-num">Capítulo 7</div>
+        <h3>Considerações Finais</h3>
+        <p>Criação de jogos força domínio integrado do TPACK. Sucesso depende de alto suporte humano e mediação constante. Recomendações: financiamento contínuo, comunidades de prática permanentes e infraestrutura mínima nas escolas.</p>
+        <div class="tags"><span class="tag">TPACK Integrado</span><span class="tag">Suporte Humano</span><span class="tag">Políticas Públicas</span><span class="tag">Comunidades de Prática</span></div>
+      </div>
+      <div class="ch-illust">
+        <svg viewBox="0 0 280 240" class="sketch-svg" xmlns="http://www.w3.org/2000/svg" stroke-width="1.6">
+          <rect x="15" y="60" width="90" height="55" rx="2" stroke-width="1.2"/>
+          <path d="M15 60 L60 42 L105 60" stroke-width="1.2"/>
+          <rect x="25" y="72" width="14" height="12" rx="1" stroke-width=".7"/>
+          <rect x="45" y="72" width="14" height="12" rx="1" stroke-width=".7"/>
+          <rect x="65" y="72" width="14" height="12" rx="1" stroke-width=".7"/>
+          <rect x="85" y="72" width="14" height="12" rx="1" stroke-width=".7"/>
+          <rect x="48" y="95" width="18" height="20" rx="1" stroke-width=".8"/>
+          <line x1="60" y1="42" x2="60" y2="30" stroke-width=".7"/>
+          <path d="M60 30 L72 34 L60 38" stroke-width=".6"/>
+          <circle cx="155" cy="80" r="12" stroke-width=".6" stroke-dasharray="2 2"/>
+          <circle cx="165" cy="80" r="12" stroke-width=".6" stroke-dasharray="2 2"/>
+          <circle cx="160" cy="70" r="12" stroke-width=".6" stroke-dasharray="2 2"/>
+          <text x="150" y="84" font-size="5" fill="currentColor" stroke="none">TPACK</text>
+          <rect x="200" y="58" width="28" height="36" rx="2" stroke-width=".8"/>
+          <line x1="205" y1="66" x2="222" y2="66" stroke-width=".4"/>
+          <line x1="205" y1="70" x2="222" y2="70" stroke-width=".4"/>
+          <line x1="205" y1="74" x2="222" y2="74" stroke-width=".4"/>
+          <line x1="205" y1="78" x2="218" y2="78" stroke-width=".4"/>
+          <path d="M218 82 L221 86 L228 78" stroke-width=".7"/>
+          <circle cx="145" cy="145" r="9"/>
+          <circle cx="143" cy="144" r="1" fill="currentColor"/>
+          <circle cx="148" cy="144" r="1" fill="currentColor"/>
+          <line x1="145" y1="154" x2="145" y2="175" stroke-width="1.2"/>
+          <circle cx="175" cy="148" r="7"/>
+          <circle cx="173" cy="147" r=".8" fill="currentColor"/>
+          <circle cx="177" cy="147" r=".8" fill="currentColor"/>
+          <line x1="175" y1="155" x2="175" y2="175" stroke-width="1.1"/>
+          <circle cx="205" cy="145" r="7"/>
+          <circle cx="203" cy="144" r=".8" fill="currentColor"/>
+          <circle cx="207" cy="144" r=".8" fill="currentColor"/>
+          <line x1="205" y1="152" x2="205" y2="175" stroke-width="1.1"/>
+          <circle cx="235" cy="148" r="9"/>
+          <circle cx="233" cy="147" r="1" fill="currentColor"/>
+          <circle cx="237" cy="147" r="1" fill="currentColor"/>
+          <line x1="235" y1="157" x2="235" y2="175" stroke-width="1.2"/>
+          <line x1="155" y1="168" x2="163" y2="170" stroke-width=".5" stroke-dasharray="2 2"/>
+          <line x1="183" y1="168" x2="193" y2="166" stroke-width=".5" stroke-dasharray="2 2"/>
+          <line x1="213" y1="168" x2="223" y2="170" stroke-width=".5" stroke-dasharray="2 2"/>
+          <path d="M0 195 Q50 188 100 192 Q160 198 220 190 Q260 186 280 189" stroke-width=".8"/>
+          <path d="M120 20 Q125 15 130 20" stroke-width=".6"/>
+          <path d="M135 25 Q140 20 145 25" stroke-width=".6"/>
+        </svg>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ══ CITAÇÃO ══ -->
+<div class="section" id="citacao">
+  <p class="section-label">Referência bibliográfica</p>
+  <h2>Como Citar</h2>
+  <div class="cite-row">
+    <div class="cite-block">
+      <label>Dissertação — ABNT</label>
+      <div class="cite-box" id="cD">GUIMARÃES, C. A. S. Integrando o Pensamento Computacional ao Currículo por Meio de Formação Docente Baseada no Desenvolvimento de Jogos Digitais. 2022. Dissertação (Mestrado em Inovação em Tecnologias Educacionais) – PPgITE, Universidade Federal do Rio Grande do Norte, Natal, 2022.</div>
+      <div class="copy-row"><button class="copy-btn" onclick="cp('cD','fD')">Copiar</button><span class="copy-ok" id="fD">Copiado!</span></div>
+    </div>
+    <div class="cite-block">
+      <label>Artigo RBIE — ABNT</label>
+      <div class="cite-box" id="cA">BULCÃO, J. da S. B.; MADEIRA, C. A. G.; GUIMARÃES, C. A. S.; SOUSA, C. A. de. Capacitando Professores no Programa Norte-rio-grandense de Pensamento Computacional. Revista Brasileira de Informática na Educação, v. 29, p. 1178–1201, 2021. DOI: 10.5753/rbie.2021.2120.</div>
+      <div class="copy-row"><button class="copy-btn" onclick="cp('cA','fA')">Copiar</button><span class="copy-ok" id="fA">Copiado!</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ REFERÊNCIAS ══ -->
+<div class="section" id="referencias">
+  <p class="section-label">Bibliografia</p>
+  <h2>Referências</h2>
+  <details>
+    <summary>Ver lista completa (51 referências)</summary>
+    <ol class="ref-list">
+      <li>AHO, A. V. Computation and Computational Thinking. <em>The Computer Journal</em>, 2012.</li>
+      <li>AIRES, A.; MADEIRA, C. J. Educação com jogos digitais. <em>RBIE</em>, 2020.</li>
+      <li>ALFARO-PONCE, B.; PATIÑO, A.; SANABRIA-Z, J. Components of computational thinking in citizen science games. <em>Cogent Education</em>, 2023.</li>
+      <li>BACICH, L.; MORAN, J. <em>Metodologias ativas para uma educação inovadora</em>. Penso, 2018.</li>
+      <li>BANCO MUNDIAL. Habilidades para o trabalho e a vida. 2018.</li>
+      <li>BARCELOS, G. T.; MUNIZ, J.; SILVEIRA, I. F. Formação Continuada a Distância de Professores. <em>CBIE</em>, 2018.</li>
+      <li>BARR, V.; STEPHENSON, C. Bringing computational thinking to K-12. <em>ACM Inroads</em>, 2011.</li>
+      <li>BERS, M. U. <em>Coding as a playground</em>. Penso, 2020.</li>
+      <li>BLIKSTEIN, P. Apropriação, equidade e a computação na educação básica. <em>Em Aberto</em>, 2018.</li>
+      <li>BOCCONI, S. et al. Developing computational thinking in compulsory education. EU, 2016.</li>
+      <li>BORBA, M. C.; SCUCUGLIA, R. S. C.; GADANIDIS, G. <em>Fases das tecnologias digitais em Educação Matemática</em>. Autêntica, 2018.</li>
+      <li>BRASIL. <em>Base Nacional Comum Curricular</em>. MEC, 2017.</li>
+      <li>BRASIL. Parecer CNE/CEB nº 2/2022. Diretrizes sobre Computação na Educação Básica. 2022.</li>
+      <li>BRENNAN, K.; RESNICK, M. New frameworks for studying computational thinking. <em>AERA</em>, 2012.</li>
+      <li>BULCÃO, J. S. B.; MADEIRA, C. A. G.; GUIMARÃES, C. A. S.; SOUSA, R. Capacitando Professores no PENSA-RN. <em>RBIE</em>, 2021.</li>
+      <li>CARVALHO, A. C.; GIARLLARI, T. G. N.; TARCIA, L. Frameworks para jogos educacionais. <em>SBIE</em>, 2015.</li>
+      <li>CASTELLS, M. <em>A Sociedade em Rede</em>. Paz e Terra, 1999.</li>
+      <li>CIEB. <em>Currículo de Referência em Tecnologia e Computação</em>. 2019.</li>
+      <li>CRESWELL, J. W.; PLANO CLARK, V. L. <em>Designing and conducting mixed methods research</em>. Sage, 2018.</li>
+      <li>DENNING, P. J.; TEDRE, M. <em>Computational thinking</em>. MIT Press, 2019.</li>
+      <li>DISESSA, A. A. <em>Changing minds</em>. MIT Press, 2001.</li>
+      <li>DLAB, M. H.; HOIC-BOZIC, N. Effectiveness of game development-based learning. <em>EIT</em>, 2021.</li>
+      <li>ERÜMIT, A. K.; BENZER, A. I.; ŞAHIN, G. Programming teaching in secondary education. <em>Croatian J. of Education</em>, 2020.</li>
+      <li>FERNANDES, J. C. N.; SILVEIRA, I. F. Jogos digitais educacionais e pensamento computacional. <em>REnCiMa</em>, 2019.</li>
+      <li>FÓRUM ECONÔMICO MUNDIAL. <em>Future of Jobs Report 2023</em>.</li>
+      <li>FORSSTRÖM, S.-E.; BOND, M. Meta-analysis of K-12 CT assessment. <em>Computers &amp; Education</em>, 2024.</li>
+      <li>GEE, J. P. <em>O que os videogames têm a nos ensinar</em>. WMF Martins Fontes, 2009.</li>
+      <li>GROVER, S.; PEA, R. Computational Thinking in K–12. <em>Educational Researcher</em>, 2013.</li>
+      <li>HEVNER, A. R. et al. Design science in IS research. <em>MIS Quarterly</em>, 2004.</li>
+      <li>KAFAI, Y. B.; BURKE, Q. <em>Connected gaming</em>. MIT Press, 2016.</li>
+      <li>KITCHENHAM, B. <em>Procedures for performing systematic reviews</em>. Keele University, 2004.</li>
+      <li>KONG, S.-C.; LAI, M.; SUN, D. Teacher development in CT. <em>Computers &amp; Education</em>, 2020.</li>
+      <li>LENGEL, J. G. <em>Education 3.0</em>. Teachers College Press, 2013.</li>
+      <li>LODI, M.; MARTINI, S. CT Between Papert and Wing. <em>Science &amp; Education</em>, 2021.</li>
+      <li>MATTAR, J. <em>Games em educação</em>. Pearson, 2010.</li>
+      <li>MISHRA, P.; KOEHLER, M. J. Technological Pedagogical Content Knowledge. <em>TCR</em>, 2006.</li>
+      <li>MOHER, D. et al. PRISMA statement. <em>PLoS Medicine</em>, 2009.</li>
+      <li>NASCIMENTO, M. R. Formação EAD no PENSA-RN. Dissertação – UFRN, 2022.</li>
+      <li>OBERER, B.; ERKOLLAR, A. Digital Games in Education. <em>JSCI</em>, 2024.</li>
+      <li>PAPERT, S. <em>Mindstorms</em>. Basic Books, 1980.</li>
+      <li>PEFFERS, K. et al. DSR Methodology for IS Research. <em>JMIS</em>, 2007.</li>
+      <li>PIRES, G. R. et al. Arrow: jogo digital para vetores. <em>SBIE</em>, 2019.</li>
+      <li>RAAEB, A. et al. Four approaches to K-12 CS education. <em>ACM Inroads</em>, 2020.</li>
+      <li>RESNICK, M. <em>Jardim de infância para a vida toda</em>. Penso, 2020.</li>
+      <li>SABRI, A.; FAKHRI, Y.; MOUMEN, A. Game-based learning in programming education. <em>IJTHI</em>, 2022.</li>
+      <li>SCHWAB, K. <em>A Quarta Revolução Industrial</em>. Edipro, 2019.</li>
+      <li>SILVA, J. B. da. Pensamento computacional no ensino de programação. <em>SBIE</em>, 2017.</li>
+      <li>SBC. <em>Diretrizes para Ensino de Computação na Educação Básica</em>. 2018.</li>
+      <li>VALENTE, J. A.; BLIKSTEIN, P. <em>Pensamento computacional, educação e tecnologia</em>. Unicamp/NIED, 2020.</li>
+      <li>WEINTROP, D. et al. Defining CT for math and science classrooms. <em>JSET</em>, 2016.</li>
+      <li>WING, J. M. Computational thinking. <em>Communications of the ACM</em>, 2006.</li>
+    </ol>
+  </details>
+</div>
+
+<!-- ══ LINKS ══ -->
+<div class="links-row">
+  <a href="https://doi.org/10.5753/rbie.2021.2120" target="_blank">Artigo RBIE</a>
+  <a href="https://scholar.google.com/citations?user=XfzydjwAAAAJ&hl=pt-BR" target="_blank">Google Scholar</a>
+  <a href="https://orcid.org/0000-0003-0885-3916" target="_blank">ORCID</a>
+  <a href="https://pensarn.imd.ufrn.br/" target="_blank">PENSA-RN</a>
+  <a href="https://posgraduacao.ufrn.br/10481/programa/apresentacao" target="_blank">PPgITE/UFRN</a>
+</div>
+
+</div><!-- /page-shell -->
+
+<footer>&copy; 2022–2026 Carlos Artur de Souza Guimarães &middot; UFRN / Instituto Metrópole Digital</footer>
+
+<script>
+document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();document.querySelector(a.getAttribute('href'))?.scrollIntoView({behavior:'smooth'});}));
+function cp(cid,fid){navigator.clipboard.writeText(document.getElementById(cid).textContent).then(()=>{const f=document.getElementById(fid);f.classList.add('show');setTimeout(()=>f.classList.remove('show'),2500);});}
+</script>
+</body>
+</html>
