@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tutorial — Publicar Portfólio no GitHub Pages</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: 'Inter', sans-serif;
+    background: #ffffff;
+    color: #111111;
+    line-height: 1.7;
+    padding: 48px 24px;
+    max-width: 780px;
+    margin: 0 auto;
+  }
+  h1 {
+    font-size: 2rem;
+    font-weight: 800;
+    margin-bottom: 8px;
+    letter-spacing: -0.02em;
+  }
+  .subtitle {
+    color: #555;
+    font-size: 0.95rem;
+    margin-bottom: 40px;
+    padding-bottom: 24px;
+    border-bottom: 1px solid rgba(0,0,0,0.1);
+  }
+  h2 {
+    font-size: 1.15rem;
+    font-weight: 700;
+    margin-top: 40px;
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  h2 .step-num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: #111;
+    color: #fff;
+    font-size: 0.85rem;
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+  p { margin-bottom: 12px; color: #333; }
+  .info-box {
+    background: #f5f5f5;
+    border-left: 3px solid #111;
+    padding: 14px 18px;
+    border-radius: 0 8px 8px 0;
+    margin: 16px 0;
+    font-size: 0.9rem;
+    color: #333;
+  }
+  .warning-box {
+    background: #fff8e1;
+    border-left: 3px solid #f9a825;
+    padding: 14px 18px;
+    border-radius: 0 8px 8px 0;
+    margin: 16px 0;
+    font-size: 0.9rem;
+    color: #333;
+  }
+  .success-box {
+    background: #e8f5e9;
+    border-left: 3px solid #43a047;
+    padding: 14px 18px;
+    border-radius: 0 8px 8px 0;
+    margin: 16px 0;
+    font-size: 0.9rem;
+    color: #333;
+  }
+  pre {
+    background: #1a1a1a;
+    color: #e0e0e0;
+    padding: 18px 22px;
+    border-radius: 10px;
+    overflow-x: auto;
+    margin: 12px 0 20px 0;
+    font-size: 0.88rem;
+    line-height: 1.6;
+    font-family: 'SF Mono', 'Fira Code', 'Consolas', monospace;
+  }
+  pre .comment { color: #6a9955; }
+  pre .cmd { color: #dcdcaa; }
+  code {
+    background: #f0f0f0;
+    padding: 2px 7px;
+    border-radius: 4px;
+    font-size: 0.88rem;
+    font-family: 'SF Mono', 'Fira Code', 'Consolas', monospace;
+  }
+  .structure {
+    background: #fafafa;
+    border: 1px solid rgba(0,0,0,0.08);
+    border-radius: 10px;
+    padding: 20px 24px;
+    margin: 16px 0;
+    font-family: 'SF Mono', monospace;
+    font-size: 0.88rem;
+    line-height: 1.8;
+    color: #333;
+  }
+  .structure strong { color: #111; }
+  .urls {
+    display: grid;
+    gap: 10px;
+    margin: 16px 0;
+  }
+  .url-card {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: #fafafa;
+    border: 1px solid rgba(0,0,0,0.08);
+    border-radius: 10px;
+    padding: 14px 18px;
+    text-decoration: none;
+    color: #111;
+    transition: border-color 0.2s;
+  }
+  .url-card:hover { border-color: #111; }
+  .url-label { font-weight: 600; font-size: 0.88rem; }
+  .url-link { font-size: 0.82rem; color: #555; font-family: monospace; }
+  .footer {
+    margin-top: 48px;
+    padding-top: 24px;
+    border-top: 1px solid rgba(0,0,0,0.1);
+    color: #999;
+    font-size: 0.82rem;
+    text-align: center;
+  }
+  @media print {
+    body { padding: 24px; }
+    pre { background: #f5f5f5; color: #111; border: 1px solid #ddd; }
+  }
+</style>
+</head>
+<body>
+
+<h1>Publicar Portfólio no GitHub Pages</h1>
+<p class="subtitle">Tutorial passo a passo para Carlos Artur Guimarães</p>
+
+<!-- ESTRUTURA -->
+<h2><span class="step-num">0</span> Estrutura do projeto</h2>
+<p>A pasta <code>portifolio/</code> contém os seguintes arquivos, prontos para publicar:</p>
+<div class="structure">
+  <strong>portifolio/</strong><br>
+  &nbsp;&nbsp;&nbsp;&nbsp;index.html &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<em>— Página principal</em><br>
+  &nbsp;&nbsp;&nbsp;&nbsp;styles.css &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<em>— Estilos da página principal</em><br>
+  &nbsp;&nbsp;&nbsp;&nbsp;pages/<br>
+  &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;dissertacao.html &nbsp;&nbsp;&nbsp;<em>— Dissertação detalhada (branco e preto)</em><br>
+  &nbsp;&nbsp;&nbsp;&nbsp;README.md &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<em>— Descrição do repositório</em>
+</div>
+
+<!-- PASSO 1 -->
+<h2><span class="step-num">1</span> Abrir o Terminal</h2>
+<p>No Mac, pressione <code>Cmd + Espaço</code>, digite <strong>Terminal</strong> e pressione Enter.</p>
+
+<!-- PASSO 2 -->
+<h2><span class="step-num">2</span> Navegar até a pasta do projeto</h2>
+<pre><span class="cmd">cd</span> ~/Documents/Claude/Projects/Consultorias/portifolio</pre>
+<p>Para confirmar que está na pasta certa, digite:</p>
+<pre><span class="cmd">ls</span></pre>
+<p>Deve aparecer: <code>index.html</code>, <code>styles.css</code>, <code>pages/</code> e <code>README.md</code>.</p>
+
+<!-- PASSO 3 -->
+<h2><span class="step-num">3</span> Inicializar o Git</h2>
+<pre><span class="cmd">git init</span>
+<span class="cmd">git branch</span> -M main</pre>
+<div class="info-box">
+  Isso cria um repositório Git local e define a branch principal como <code>main</code>.
+</div>
+
+<!-- PASSO 4 -->
+<h2><span class="step-num">4</span> Conectar ao repositório no GitHub</h2>
+<p>Se o repositório <code>tucaguimaraes/portifolio</code> já existe no GitHub:</p>
+<pre><span class="cmd">git remote add</span> origin https://github.com/tucaguimaraes/portifolio.git</pre>
+<div class="warning-box">
+  Se aparecer o erro <em>"remote origin already exists"</em>, use este comando no lugar:<br><br>
+  <code>git remote set-url origin https://github.com/tucaguimaraes/portifolio.git</code>
+</div>
+
+<p>Se o repositório <strong>ainda não existe</strong> no GitHub, crie-o primeiro:</p>
+<pre><span class="comment"># Opção A: pelo site</span>
+<span class="comment"># Acesse https://github.com/new e crie "portifolio" (público, sem README)</span>
+
+<span class="comment"># Opção B: pelo terminal (se tiver o GitHub CLI instalado)</span>
+<span class="cmd">gh repo create</span> tucaguimaraes/portifolio --public</pre>
+
+<!-- PASSO 5 -->
+<h2><span class="step-num">5</span> Adicionar os arquivos e fazer o commit</h2>
+<pre><span class="cmd">git add</span> .
+<span class="cmd">git commit</span> -m "Portfólio organizado com dissertação detalhada"</pre>
+
+<!-- PASSO 6 -->
+<h2><span class="step-num">6</span> Enviar para o GitHub</h2>
+<pre><span class="cmd">git push</span> -u origin main --force</pre>
+<div class="warning-box">
+  O <code>--force</code> substitui todo o conteúdo antigo do repositório pela versão nova e organizada. Use apenas desta vez.
+</div>
+
+<p>Se for a primeira vez usando Git neste computador, ele pode pedir login. Uma janela do navegador vai abrir para autenticar com sua conta do GitHub.</p>
+
+<!-- PASSO 7 -->
+<h2><span class="step-num">7</span> Ativar o GitHub Pages</h2>
+<p>Acesse no navegador:</p>
+<pre>https://github.com/tucaguimaraes/portifolio/settings/pages</pre>
+<p>Em <strong>Build and deployment</strong>:</p>
+<p>1. Em <strong>Source</strong>, selecione <code>Deploy from a branch</code></p>
+<p>2. Em <strong>Branch</strong>, selecione <code>main</code> e <code>/ (root)</code></p>
+<p>3. Clique em <strong>Save</strong></p>
+<div class="info-box">
+  Se o GitHub Pages já estava ativo antes, pode ser que não precise fazer nada neste passo — já vai estar configurado.
+</div>
+
+<!-- PASSO 8 -->
+<h2><span class="step-num">8</span> Aguardar e acessar o site</h2>
+<p>O deploy leva de 1 a 3 minutos. Depois, o site estará acessível nos endereços abaixo:</p>
+<div class="urls">
+  <a class="url-card" href="https://tucaguimaraes.github.io/portifolio/" target="_blank">
+    <div>
+      <div class="url-label">Portfólio (página principal)</div>
+      <div class="url-link">tucaguimaraes.github.io/portifolio/</div>
+    </div>
+  </a>
+  <a class="url-card" href="https://tucaguimaraes.github.io/portifolio/pages/dissertacao.html" target="_blank">
+    <div>
+      <div class="url-label">Dissertação detalhada</div>
+      <div class="url-link">tucaguimaraes.github.io/portifolio/pages/dissertacao.html</div>
+    </div>
+  </a>
+</div>
+
+<!-- FUTURAS ATUALIZAÇÕES -->
+<h2><span class="step-num">+</span> Para atualizações futuras</h2>
+<p>Sempre que modificar algum arquivo, basta rodar no Terminal:</p>
+<pre><span class="cmd">cd</span> ~/Documents/Claude/Projects/Consultorias/portifolio
+<span class="cmd">git add</span> .
+<span class="cmd">git commit</span> -m "Descrição da alteração"
+<span class="cmd">git push</span></pre>
+
+<div class="success-box">
+  O site será atualizado automaticamente em 1-3 minutos após cada <code>git push</code>.
+</div>
+
+<div class="footer">
+  Tutorial gerado para o projeto Portfólio — Carlos Artur Guimarães
+</div>
+
+</body>
+</html>
